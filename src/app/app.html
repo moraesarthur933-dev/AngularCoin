@@ -1,0 +1,58 @@
+<div class="app-layout">
+  <!-- Top Navigation Header -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="brand" routerLink="/converter">
+        <span class="logo-emoji">🪙</span>
+        <h1 class="logo-text">Angular<span>Coin</span></h1>
+      </div>
+
+      <!-- Desktop Navigation -->
+      <nav class="desktop-nav">
+        <a routerLink="/converter" routerLinkActive="active" class="nav-link">
+          <span class="nav-icon">💵</span> Conversor
+        </a>
+        <a routerLink="/history" routerLinkActive="active" class="nav-link">
+          <span class="nav-icon">⏳</span> Histórico
+        </a>
+        <a routerLink="/settings" routerLinkActive="active" class="nav-link">
+          <span class="nav-icon">⚙️</span> Configurações
+        </a>
+      </nav>
+
+      <!-- Connection Status Badge -->
+      <div class="status-badge" [class.online]="currencyService.isOnline()">
+        <span class="status-dot"></span>
+        <span class="status-text">
+          {{ currencyService.isOnline() ? 'Online' : 'Offline' }}
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main View Area -->
+  <main class="app-main-content">
+    <router-outlet></router-outlet>
+  </main>
+
+  <!-- Mobile Bottom Tab Bar -->
+  <nav class="mobile-bottom-nav">
+    <a routerLink="/converter" routerLinkActive="active" class="mobile-nav-link">
+      <span class="mobile-nav-icon">💵</span>
+      <span class="mobile-nav-label">Conversor</span>
+    </a>
+    <a routerLink="/history" routerLinkActive="active" class="mobile-nav-link">
+      <span class="mobile-nav-icon">⏳</span>
+      <span class="mobile-nav-label">Histórico</span>
+    </a>
+    <a routerLink="/settings" routerLinkActive="active" class="mobile-nav-link">
+      <span class="mobile-nav-icon">⚙️</span>
+      <span class="mobile-nav-label">Ajustes</span>
+    </a>
+  </nav>
+
+  <!-- App Footer -->
+  <footer class="app-footer">
+    <p>© 2026 AngularCoin. Desenvolvido para Conversões em Tempo Real com Angular.</p>
+  </footer>
+</div>
